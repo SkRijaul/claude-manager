@@ -17,4 +17,4 @@ with ThreadPoolExecutor(4) as ex:
     for items in ex.map(search, qs): seen.update({r["full_name"]: r for r in items})
 for r in sorted(seen.values(), key=lambda r: -r["stargazers_count"])[:12]:
     lic = (r["license"] or {}).get("spdx_id")
-    print(r["stargazers_count"], r["full_name"], lic if lic in OK else f"{lic} (ideas only)", r["pushed_at"][:10], "|", (r["description"] or "")[:90])
+    print(r["stargazers_count"], r["full_name"], lic if lic in OK else f"{lic} (ideas only)", (r["pushed_at"] or "")[:10], "|", (r["description"] or "")[:90])
