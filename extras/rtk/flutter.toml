@@ -1,0 +1,164 @@
+# RTK user-global filters — Flutter / Dart
+# Master copy: extras/rtk/flutter.toml
+# Installed copy: %APPDATA%\rtk\filters.toml  (re-copy + `rtk trust --yes` after every edit; trust is a SHA-256 of the file)
+# Written 2026-12-21 from real Flutter output. Errors, warnings, failures and stack traces are always kept.
+schema_version = 1
+
+# ── flutter analyze / dart analyze ─────────────────────────────────────────
+[filters.flutter-analyze]
+description = "flutter/dart analyze: drop pub resolution noise, keep every issue"
+match_command = "^(flutter|dart)\\s+analyze\\b"
+strip_ansi = true
+match_output = [
+  { pattern = "No issues found!", message = "analyze: No issues found!" },
+]
+strip_lines_matching = [
+  "^\\s*$",
+  "^Resolving dependencies",
+  "^Downloading packages",
+  "^Got dependencies",
+  "^\\s+\\S+ \\S+ \\(\\S+ available\\)$",
+  "^\\d+ packages? (has|have) newer versions",
+  "^Try `(flutter|dart) pub outdated`",
+  "^Analyzing \\S+\\.\\.\\.",
+]
+truncate_lines_at = 300
+max_lines = 150
+
+[[tests.flutter-analyze]]
+name = "clean analyze collapses to one line"
+input = """
+Resolving dependencies...
+Downloading packages...
+  archive 4.0.9 (4.7.1 available)
+  bidi 2.0.13 (3.0.1 available)
+Got dependencies!
+46 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+Analyzing my_app...
+No issues found! (ran in 164.9s)
+"""
+expected = "analyze: No issues found!"
+
+[[tests.flutter-analyze]]
+name = "issues are kept, noise dropped"
+input = """
+Resolving dependencies...
+  archive 4.0.9 (4.7.1 available)
+Got dependencies!
+Analyzing my_app...
+
+   info - Unused import: 'package:flutter/material.dart' - lib/a.dart:3:8 - unused_import
+  error - Undefined name 'foo' - lib/b.dart:10:5 - undefined_identifier
+
+2 issues found. (ran in 12.3s)
+"""
+expected = "   info - Unused import: 'package:flutter/material.dart' - lib/a.dart:3:8 - unused_import\n  error - Undefined name 'foo' - lib/b.dart:10:5 - undefined_identifier\n2 issues found. (ran in 12.3s)"
+
+# ── flutter test / dart test ───────────────────────────────────────────────
+[filters.flutter-test]
+description = "flutter/dart test: drop one-line-per-passing-test progress, keep failures and summary"
+match_command = "^(flutter|dart)\\s+test\\b"
+strip_ansi = true
+replace = [
+  { pattern = "^\\d+:\\d+ \\+(\\d+)(?: ~(\\d+))?: All tests passed!", replacement = "All tests passed! ($1 passed)" },
+]
+strip_lines_matching = [
+  "^\\s*$",
+  "^Resolving dependencies",
+  "^Downloading packages",
+  "^Got dependencies",
+  "^\\s+\\S+ \\S+ \\(\\S+ available\\)$",
+  "^\\d+ packages? (has|have) newer versions",
+  "^Try `(flutter|dart) pub outdated`",
+  "^\\d+:\\d+ \\+\\d+(?: ~\\d+)?: ",
+]
+truncate_lines_at = 400
+max_lines = 200
+
+[[tests.flutter-test]]
+name = "all passing collapses to summary"
+input = """
+Resolving dependencies...
+  archive 4.0.9 (4.7.1 available)
+Got dependencies!
+00:01 +0: loading D:/p/test/widget_test.dart
+00:05 +1: D:/p/test/widget_test.dart: app starts
+00:13 +51: D:/p/test/prompts_test.dart: rate dark fits and answers
+00:13 +52: All tests passed!
+"""
+expected = "All tests passed! (52 passed)"
+
+[[tests.flutter-test]]
+name = "failures and their details are kept"
+input = """
+00:01 +0: loading D:/p/test/widget_test.dart
+00:05 +1: D:/p/test/widget_test.dart: app starts
+00:06 +1 -1: D:/p/test/widget_test.dart: counter increments [E]
+  Expected: <1>
+    Actual: <0>
+  package:matcher  expect
+  test/widget_test.dart 20:5  main.<fn>
+00:07 +2 -1: D:/p/test/widget_test.dart: settings opens
+00:07 +2 -1: Some tests failed.
+"""
+expected = "00:06 +1 -1: D:/p/test/widget_test.dart: counter increments [E]\n  Expected: <1>\n    Actual: <0>\n  package:matcher  expect\n  test/widget_test.dart 20:5  main.<fn>\n00:07 +2 -1: D:/p/test/widget_test.dart: settings opens\n00:07 +2 -1: Some tests failed."
+
+# ── flutter build ──────────────────────────────────────────────────────────
+[filters.flutter-build]
+description = "flutter build: drop pub noise and tree-shaking chatter, keep errors and the built artifact line"
+match_command = "^flutter\\s+build\\b"
+strip_ansi = true
+strip_lines_matching = [
+  "^\\s*$",
+  "^Resolving dependencies",
+  "^Downloading packages",
+  "^Got dependencies",
+  "^\\s+\\S+ \\S+ \\(\\S+ available\\)$",
+  "^\\d+ packages? (has|have) newer versions",
+  "^Try `(flutter|dart) pub outdated`",
+  "^Font asset .* was tree-shaken",
+  "^Tree-shaking can be disabled",
+]
+truncate_lines_at = 400
+max_lines = 150
+
+[[tests.flutter-build]]
+name = "successful release build keeps result line"
+input = """
+Resolving dependencies...
+  archive 4.0.9 (4.7.1 available)
+Got dependencies!
+Font asset "MaterialIcons-Regular.otf" was tree-shaken, reducing it from 1645184 to 12345 bytes (99.2% reduction). Tree-shaking can be disabled by providing the --no-tree-shake-icons flag when building your app.
+Running Gradle task 'bundleRelease'...                            95.2s
+\u2713 Built build/app/outputs/bundle/release/app-release.aab (48.1MB)
+"""
+expected = "Running Gradle task 'bundleRelease'...                            95.2s\n\u2713 Built build/app/outputs/bundle/release/app-release.aab (48.1MB)"
+
+# ── flutter pub get / dart pub get ─────────────────────────────────────────
+[filters.flutter-pub-get]
+description = "pub get: drop 'newer version available' list, keep changed packages and errors"
+match_command = "^(flutter|dart)\\s+pub\\s+(get|upgrade)\\b"
+strip_ansi = true
+strip_lines_matching = [
+  "^\\s*$",
+  "^Resolving dependencies",
+  "^Downloading packages",
+  "^\\s+\\S+ \\S+ \\(\\S+ available\\)$",
+  "^Try `(flutter|dart) pub outdated`",
+]
+max_lines = 80
+on_empty = "pub get: ok"
+
+[[tests.flutter-pub-get]]
+name = "unchanged deps keep only the summary"
+input = """
+Resolving dependencies...
+Downloading packages...
+  archive 4.0.9 (4.7.1 available)
+  bidi 2.0.13 (3.0.1 available)
+Got dependencies!
+46 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+"""
+expected = "Got dependencies!\n46 packages have newer versions incompatible with dependency constraints."

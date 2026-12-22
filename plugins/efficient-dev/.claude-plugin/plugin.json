@@ -1,0 +1,10 @@
+{
+  "name": "efficient-dev",
+  "version": "1.1.0",
+  "description": "Token-efficient programming workflow skills for any project (Flutter/Dart focus).",
+  "author": {
+    "name": "Sk Rijaul"
+  },
+  "repository": "https://github.com/SkRijaul/claude-manager",
+  "license": "MIT"
+}
