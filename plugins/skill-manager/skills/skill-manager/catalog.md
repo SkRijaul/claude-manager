@@ -15,6 +15,7 @@ Starter catalog. The manager keeps it current. Last reviewed: never.
 | `natural-output` | Makes text, screens, images and code comments look like a skilled person made them. Has its own guide for Bengali. |
 | `browser-obscura` | Reads web pages as plain text or Markdown and takes screenshots, for far fewer tokens than a full browser. |
 | `skill-manager` | Picks skills, finds or writes missing ones, fixes them when they are wrong and checks the whole collection. |
+| `laptop-health` | Watch the laptop's heat, processor load, memory and battery in the background, and pace long jobs so it can rest. |
 
 ## Routing
 - Any coding task: `token-saver`. After editing code: `code-review-lite`.
