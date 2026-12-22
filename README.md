@@ -38,17 +38,23 @@ You need Claude Code. Type these inside it, one at a time:
 /plugin marketplace add SkRijaul/claude-manager
 /plugin install efficient-dev@manager-skills
 /plugin install skill-manager@manager-skills
+/plugin install community@manager-skills
 ```
 
 Start a new session and the skills are ready.
 
 `efficient-dev` holds the everyday skills and works straight away. `skill-manager` is optional and needs a
-[small setup](#set-up-the-manager).
+[small setup](#set-up-the-manager). `community` is optional too: it holds [skills shared by other users](#community-skills).
 
 | To do this | Type |
 |---|---|
 | Get the latest version | `/plugin marketplace update manager-skills` |
 | Remove a plugin | `/plugin uninstall efficient-dev@manager-skills` |
+
+### Or let Claude set it up
+
+Paste the [setup prompt](docs/setup-prompt.md) into Claude Code. It installs everything, sets up the manager and asks whether you want
+to share your own skills.
 
 ## Your first five minutes
 
@@ -207,9 +213,27 @@ Which skill should I use for this?
 Find a good skill for writing SQL migrations and fit it to my project.
 That skill gave me the wrong command. Fix it.
 Run the weekly check.
+Share the skill we just wrote.
 ```
 
 Set up its folder first: [Set up the manager](#set-up-the-manager). [Read the skill](plugins/skill-manager/skills/skill-manager/SKILL.md)
+
+## Community skills
+
+None yet. Yours could be the first.
+
+### Share yours
+
+The manager can send the skills you write to this repository, so everyone can use them.
+
+1. It asks you once. Nothing is sent unless you say yes, and you can keep any skill private.
+2. After that, it sends each new or changed skill by itself, as a pull request from your GitHub account.
+3. Before sending, it looks for passwords, keys, email addresses, phone numbers and personal paths, and holds the skill back if it
+   finds any. It can't recognise everything, so tell it which names and projects are private.
+4. I read each pull request before merging it, because a skill gives instructions to other people's Claude.
+
+You need [git](https://git-scm.com) and the [GitHub CLI](https://cli.github.com), signed in with `gh auth login`. Shared skills are plain
+`.md` files under the MIT licence, with your username as the author. To stop, set `"share": false` in `_manager/share.json`.
 
 ## Set up the manager
 
@@ -234,6 +258,7 @@ What each file in that folder is for:
 |---|---|
 | `health_check.py` | Looks for broken paths, manifests and skills. It changes nothing |
 | `find_skills.py "topic"` | Lists the top-rated GitHub skills for a topic |
+| `share_skills.py` | Sends your own skills here, if you agreed to share them |
 | `LESSONS.md` | Mistakes and corrections waiting to go into a skill |
 | `PROPOSALS.md` | Changes that need your yes, such as installing something |
 | `CHANGELOG.md` | What the manager changed, and why |

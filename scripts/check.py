@@ -23,6 +23,24 @@ for plugin in market["plugins"]:
         if not re.search(r"^description: *\S", front[1], re.M):
             errors.append(f"{skill.name}: no description")
 
+SECRET = re.compile(r"AIza[\w-]{30}|gh[pousr]_\w{20}|github_pat_\w{20}|sk-[\w-]{20}|AKIA\w{16}|BEGIN[A-Z ]* PRIVATE KEY")
+HIDDEN = re.compile("[\u202a-\u202e\u2066-\u2069\U000e0000-\U000e007f]")
+for f in (root / "plugins/community/skills").rglob("*"):
+    if f.is_dir():
+        continue
+    rel = f.relative_to(root).as_posix()
+    if f.suffix != ".md":
+        errors.append(f"{rel}: community skills may contain only .md files")
+        continue
+    text = f.read_text(encoding="utf-8")
+    if SECRET.search(text):
+        errors.append(f"{rel}: looks like it contains a secret")
+    if HIDDEN.search(text):
+        errors.append(f"{rel}: contains hidden characters")
+for skill in (root / "plugins/community/skills").glob("*"):
+    if not (skill / "AUTHOR.md").exists():
+        errors.append(f"{skill.name}: AUTHOR.md is missing")
+
 for doc in root.rglob("*.md"):
     for link in re.findall(r"\]\(([^)#\s]+)", doc.read_text(encoding="utf-8")):
         if "://" not in link and not (doc.parent / link).exists():

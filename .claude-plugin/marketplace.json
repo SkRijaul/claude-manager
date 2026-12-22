@@ -13,6 +13,11 @@
       "name": "skill-manager",
       "source": "./plugins/skill-manager",
       "description": "Manager for your skills, plugins and tools: routes tasks to skills, self-heals and upgrades the collection weekly."
+    },
+    {
+      "name": "community",
+      "source": "./plugins/community",
+      "description": "Skills shared by people who use Claude Manager. Each one names its author."
     }
   ]
 }
