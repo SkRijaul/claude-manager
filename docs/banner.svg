@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" role="img" aria-labelledby="t d" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif">
+  <title id="t">Claude Manager</title>
+  <desc id="d">Three requests on the left, each joined by a line to the skill that handles it.</desc>
+  <rect width="1200" height="440" rx="14" fill="#14342E"/>
+  <text x="56" y="112" font-size="68" font-weight="700" letter-spacing="-1.5" fill="#F6F3EA">Claude Manager</text>
+  <text x="58" y="158" font-size="25" fill="#B4CCC4">Ask in plain words. It picks the skill, does the work and learns from mistakes.</text>
+  <g fill="none" stroke="#FF8F70" stroke-width="3" stroke-linecap="round">
+    <path d="M560 236 H690"/><path d="M560 304 H690"/><path d="M560 372 H690"/>
+  </g>
+  <g fill="#FF8F70"><circle cx="690" cy="236" r="6"/><circle cx="690" cy="304" r="6"/><circle cx="690" cy="372" r="6"/></g>
+  <g font-size="27" fill="#F6F3EA">
+    <text x="58" y="245">The release build is failing</text>
+    <text x="58" y="313">Can I show an ad on launch?</text>
+    <text x="58" y="381">This caption sounds like a robot</text>
+  </g>
+  <g font-size="29" font-weight="600" fill="#FFC9B8" font-family="Consolas, 'SF Mono', Menlo, monospace">
+    <text x="722" y="246">debug-fix</text><text x="722" y="314">play-policy</text><text x="722" y="382">natural-output</text>
+  </g>
+</svg>

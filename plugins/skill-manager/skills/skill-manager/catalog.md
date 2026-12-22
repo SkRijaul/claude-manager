@@ -2,19 +2,19 @@
 
 Starter catalog. The manager keeps it current. Last reviewed: never.
 
-| Skill | Plugin | What it does |
-|---|---|---|
-| `browser-obscura` | efficient-dev | Cheap headless web browsing with the local Obscura browser (Rust, V8, CDP). |
-| `code-review-lite` | efficient-dev | Cheap self-review checklist for a change before reporting it done. |
-| `debug-fix` | efficient-dev | Fast root-cause debugging procedure. |
-| `flutter-dart` | efficient-dev | Flutter & Dart conventions, commands and pitfalls. |
-| `git-workflow` | efficient-dev | Concise git workflow. |
-| `natural-output` | efficient-dev | Make output look human-made. |
-| `php-mcp-admin` | efficient-dev | Build a PHP admin API and an MCP server (stdio and remote Streamable HTTP) so Claude can manage an app's content. |
-| `play-policy` | efficient-dev | Google Play / AdMob policy rules for Android apps. |
-| `refactor-safe` | efficient-dev | Safe incremental refactoring steps. |
-| `token-saver` | efficient-dev | Rules for doing coding tasks with minimal token use. |
-| `skill-manager` | skill-manager | Manager of your own skills, plugins and tools. |
+| Skill | What it does |
+|---|---|
+| `token-saver` | Keeps a session cheap: search before reading, read only the lines needed, run the quickest check first. |
+| `debug-fix` | Goes from the error text to the cause, makes the smallest fix and checks it. |
+| `code-review-lite` | A short self-check after a change: empty lists, missing awaits, migrations, small screens, dark mode. |
+| `refactor-safe` | Splits, renames or tidies code in small steps without changing what it does or how data is saved. |
+| `git-workflow` | Commits, branches and releases, with a check for secrets first. |
+| `flutter-dart` | Flutter and Dart commands, code rules and the mistakes that cost the most time. |
+| `play-policy` | Checks permissions, ads, notifications, ratings and data collection against Google Play and AdMob rules. |
+| `php-mcp-admin` | Builds an admin API in PHP and an MCP server on top, so Claude can manage your app's content. |
+| `natural-output` | Makes text, screens, images and code comments look like a skilled person made them. Has its own guide for Bengali. |
+| `browser-obscura` | Reads web pages as plain text or Markdown and takes screenshots, for far fewer tokens than a full browser. |
+| `skill-manager` | Picks skills, finds or writes missing ones, fixes them when they are wrong and checks the whole collection. |
 
 ## Routing
 - Any coding task: `token-saver`. After editing code: `code-review-lite`.
