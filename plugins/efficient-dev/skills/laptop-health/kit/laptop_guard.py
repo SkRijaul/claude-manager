@@ -3,7 +3,8 @@
   python laptop_guard.py status          latest reading and advice
   python laptop_guard.py wait            block until the laptop is cool enough, 10 minutes at most
 In a long Python job:  import laptop_guard as g; g.start(); ... g.rest() between small batches"""
-import csv,ctypes,json,os,pathlib,subprocess,sys,time
+import csv,ctypes,json,os,pathlib,shutil,subprocess,sys,time
+LOWDISK,STOPDISK=5,2       # GB free: warn below the first, end the long job below the second
 DIR=pathlib.Path(os.environ.get('LAPTOP_GUARD_DIR',r'<skills-home>\_manager\laptop-health')); NOW=DIR/'now.json'
 LIMIT=dict(gpu=80,zone=80,cpu5=85,mem=93,battery=25); COOL=dict(gpu=72,zone=72,cpu5=70,mem=90,battery=30)
 WORK,BREAK=600,45          # seconds of work before a routine break, seconds of break
@@ -26,6 +27,13 @@ def heat():
     return (round(zone,1) if zone is not None else None),slow
 def gpu():
     g=out(['nvidia-smi','--query-gpu=temperature.gpu','--format=csv,noheader']).splitlines(); return int(g[0]) if g and g[0].isdigit() else None
+def free():
+    """free GB on the fuller of C: and D:"""
+    v=[]
+    for d in ('C:/','D:/'):
+        try: v.append(shutil.disk_usage(d).free/2**30)
+        except OSError: pass
+    return round(min(v),1) if v else None
 def judge(s,lim):
     why=[]
     for key,name in (('gpu','graphics chip %s C'),('zone','system sensor %s C'),('cpu5','processor busy %s%% for 5 minutes'),('mem','memory %s%% full')):
@@ -36,7 +44,9 @@ def judge(s,lim):
 def read(t0,hist,g=None):
     c,t1=cpu(t0); hist.append(c); del hist[:-5]; m=MEM(); m.n=ctypes.sizeof(m); k.GlobalMemoryStatusEx(ctypes.byref(m)); p=POW(); k.GetSystemPowerStatus(ctypes.byref(p)); zone,slow=heat()
     s=dict(time=time.strftime('%Y-%m-%d %H:%M:%S'),t=time.time(),cpu=c,cpu5=round(sum(hist)/len(hist),1) if len(hist)==5 else None,mem=m.load,zone=zone,gpu=g,slowed=slow,battery=p.pct if p.pct<=100 else 100,plugged=p.ac!=0,pid=os.getpid())
-    s['why']=judge(s,LIMIT); return s,t1
+    s['why']=judge(s,LIMIT); s['disk']=free()
+    if s['disk'] is not None and s['disk']<LOWDISK: s['why'].append(f"only {s['disk']} GB free on the fullest drive")
+    return s,t1
 def latest(maxage=200):
     try: s=json.loads(NOW.read_text()); return s if time.time()-s['t']<maxage else None
     except Exception: return None
@@ -51,7 +61,9 @@ def watch(hours=12):
         f=DIR/f"{s['time'][:7]}.csv"; new=not f.exists()
         with open(f,'a',newline='',encoding='utf-8') as h:
             w=csv.writer(h); new and w.writerow(['time','cpu','cpu5','mem','zone','gpu','slowed','battery','plugged','why']); w.writerow([s[x] for x in ('time','cpu','cpu5','mem','zone','gpu','slowed','battery','plugged')]+['; '.join(s['why'])])
-        if s['why']: print(s['time'],'REST:','; '.join(s['why']),flush=True)
+        try:
+            if s['why']: print(s['time'],'REST:','; '.join(s['why']),flush=True)
+        except OSError: pass                    # a full drive must not end the watch
         time.sleep(57)
 def start(hours=12):
     """start the watcher in the background unless one is running"""
@@ -68,7 +80,9 @@ def wait(longest=600):
 _t=time.time()
 def rest():
     """call between small batches: waits when hot, and takes a short break after every 10 minutes of work"""
-    global _t; w=wait()
+    global _t; d=free()
+    if d is not None and d<STOPDISK: sys.exit(f'STOPPED: only {d} GB free on a drive. Find what is filling it before going on.')
+    w=wait()
     if not w and time.time()-_t>WORK: time.sleep(BREAK); w=BREAK
     if w: _t=time.time()
     return w
