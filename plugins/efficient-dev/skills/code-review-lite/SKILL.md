@@ -7,6 +7,6 @@ description: Cheap self-review checklist for a change before reporting it done. 
 - Null/empty/edge cases (empty list, zero, month boundaries, leap years, time zones)?
 - Async: awaited? mounted checks? errors caught and surfaced?
 - Data: migrations safe? backups/restore still compatible?
-- UI: works on small screens, dark mode, long text?
+- UI: works on small screens, light and dark mode, portrait and landscape, long text?
 - Matches existing patterns/names in the project?
 Report only real problems found; don't narrate passing checks.

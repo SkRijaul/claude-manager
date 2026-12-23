@@ -31,10 +31,16 @@ failures/errors always kept. Full raw output: `rtk recall <id>` (printed under t
 - Platform-specific code: conditional imports (`if (dart.library.io)`), guard with `kIsWeb`.
 - Strings shown to user belong in the project's strings file, not inline.
 
+## Day/night and portrait/landscape (user's standing rule, every app, never ask)
+- Every screen, dialog and home widget works in light and dark mode, and in portrait and landscape. Never lock the orientation to avoid the work.
+- Landscape: side rail instead of bottom bar, two columns or a width limit instead of stretched cards, everything scrolls (phones are only about 360-411 dp high), cut-out and gesture bar kept clear with `SafeArea`.
+- Render or test every screen at 411x914 and 914x411 (and 800x360 for overflow), light and dark. Rotating must keep the page, scroll position and typed text.
+
 ## Google policy
 - Always follow Google Play + AdMob policy (user's standing rule). Before touching
   permissions, ads, notifications, reviews or release config, read the `play-policy` skill.
 
 ## Before finishing a change
 1. `flutter analyze` has no new errors.
-2. Bump `version:` in pubspec only when the user asks for a release.
+2. New or changed screens checked: light, dark, portrait, landscape.
+3. Bump `version:` in pubspec only when the user asks for a release.
