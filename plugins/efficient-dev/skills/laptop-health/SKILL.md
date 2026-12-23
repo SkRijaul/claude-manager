@@ -31,7 +31,8 @@ REST means: graphics chip or system sensor 80 C, processor 85% busy for 5 minute
 Windows slowing the processor because of heat. Limits are at the top of the script.
 
 ## Disk space
-1. `python KIT/disk_care.py` shows free space and leftovers and changes nothing. Add `--builds` for build output of apps untouched for 30 days.
+1. `python KIT/disk_care.py` shows free space and leftovers and changes nothing. Add `--builds` for build output of apps
+   untouched for 30 days, `--big` for emulators and the Gradle cache (slow).
 2. Check first that no job is still using temporary files (PDF batch, build). If one is, wait for it to finish.
 3. Show the user the list and sizes. After their yes: `python KIT/disk_care.py clean`. It deletes only the kinds named in the script, unchanged for
    12 hours and not open in any program. `disk_care.json` in the log folder adds temp folders, app folders and names to keep.

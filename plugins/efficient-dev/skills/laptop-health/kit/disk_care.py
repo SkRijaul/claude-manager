@@ -1,5 +1,5 @@
 """Find and clear leftover temporary files on Windows. No installs, no admin rights.
-  python disk_care.py [--builds]         show free space and what could go (changes nothing)
+  python disk_care.py [--builds] [--big] show free space and what could go (changes nothing); --big adds emulators and Gradle, slow
   python disk_care.py clean              delete the "leftovers" list
   python disk_care.py clean --builds     also delete build output of app projects untouched for 30 days
 Only kinds of files named in LEFTOVERS are ever deleted, only when nothing changed in them for a while and no program has them
@@ -131,7 +131,7 @@ def main():
         show("Old build output (comes back with the next build)", old)
     if "clean" not in sys.argv:
         for p, what in ((HOME / ".android/avd", "emulator, holds its own apps and data"), (HOME / ".gradle/caches", "Gradle cache, needed for builds")):
-            if p.is_dir():
+            if p.is_dir() and "--big" in sys.argv:
                 size, newest = look(str(p))
                 print(f"Ask first: {size / 2**30:.1f} GB  {p}  ({what}; last change {(NOW - newest) / DAY:.0f} days ago)")
         return
