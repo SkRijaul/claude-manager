@@ -29,7 +29,7 @@ for Flutter, Android and PHP work on Windows, plus a manager that keeps the set 
 | [`natural-output`](#natural-output) | Makes text, screens, images and code comments look like a skilled person made them. Has its own guide for Bengali. |
 | [`browser-obscura`](#browser-obscura) | Reads web pages as plain text or Markdown and takes screenshots, for far fewer tokens than a full browser. |
 | [`skill-manager`](#skill-manager) | Picks skills, finds or writes missing ones, fixes them when they are wrong and checks the whole collection. |
-| [`laptop-health`](#laptop-health) | Watch the laptop's heat, processor load, memory and battery in the background, and pace long jobs so it can rest. |
+| [`laptop-health`](#laptop-health) | Keeps a small laptop usable: runs heavy jobs one at a time at low priority, watches heat and memory, and finds leftover temporary files. |
 
 ## Install
 
@@ -221,9 +221,17 @@ Set up its folder first: [Set up the manager](#set-up-the-manager). [Read the sk
 
 ### laptop-health
 
-Watch the laptop's heat, processor load, memory and battery in the background, and pace long jobs so it can rest.
+Keeps a small laptop usable: runs heavy jobs one at a time at low priority, watches heat and memory, and finds leftover temporary files.
 
-[Read the skill](plugins/efficient-dev/skills/laptop-health/SKILL.md)
+You could say:
+
+```
+My laptop hangs during builds. Find out why.
+Show me what is filling my disk.
+Run this batch overnight without overheating the laptop.
+```
+
+Windows only. It deletes nothing until you say yes. [Read the skill](plugins/efficient-dev/skills/laptop-health/SKILL.md)
 
 ## Community skills
 

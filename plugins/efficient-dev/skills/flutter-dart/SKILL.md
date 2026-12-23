@@ -16,6 +16,7 @@ failures/errors always kept. Full raw output: `rtk recall <id>` (printed under t
 - Release APK/AAB: `flutter build apk --release` / `flutter build appbundle --release`
   Never pass `--target-platform android-arm,android-arm64` to an AAB when plugins ship x86_64 .so files (jni, datastore):
   the bundle gets x86_64 plugin libs without libflutter/libapp and crashes on x86_64 devices. Build all ABIs.
+- Builds and full test runs are heavy: start them through `laptop-health` (`heavy.py`), one at a time.
 - Clean (only when build is weird): `flutter clean && flutter pub get`
 
 ## Code rules
