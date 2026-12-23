@@ -5,7 +5,8 @@
 In a long Python job:  import laptop_guard as g; g.start(); ... g.rest() between small batches"""
 import csv,ctypes,json,os,pathlib,shutil,subprocess,sys,time
 LOWDISK,STOPDISK=5,2       # GB free: warn below the first, end the long job below the second
-DIR=pathlib.Path(os.environ.get('LAPTOP_GUARD_DIR',r'<skills-home>\_manager\laptop-health')); NOW=DIR/'now.json'
+_P=[p/'_manager' for p in pathlib.Path(__file__).resolve().parents]+[pathlib.Path('<skills-home>/_manager')]   # else the home folder
+DIR=pathlib.Path(os.environ.get('LAPTOP_GUARD_DIR') or next((p/'laptop-health' for p in _P if p.is_dir()),pathlib.Path.home()/'.laptop-health')); NOW=DIR/'now.json'
 LIMIT=dict(gpu=80,zone=80,cpu5=85,mem=93,battery=25); COOL=dict(gpu=72,zone=72,cpu5=70,mem=90,battery=30)
 WORK,BREAK=600,45          # seconds of work before a routine break, seconds of break
 NW=0x08000000              # no console window
