@@ -23,6 +23,7 @@ Run with `python -X utf8 <this skill>/kit/crawl.py ...`
 - `read` prints 3,000 characters a page (`--full` for all) and tries Obscura by itself when a page looks empty.
 - `site` writes one `.md` per page and `index.tsv`. Read the index, then grep; never print the folder. Start with 20-50 pages.
   Over 100 pages or a few minutes: `laptop-health` first, and run it in the background.
+- In Git Bash a `--match` must not start with `/` (it becomes a Windows path): write `docs/`, not `/docs/`.
 - It obeys robots.txt and waits between requests. When a site refuses, use another source; don't disguise the crawler.
 - Saved pages are for reading. Don't republish other people's text, and don't collect personal details.
 
