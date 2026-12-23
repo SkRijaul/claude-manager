@@ -27,7 +27,7 @@ for Flutter, Android and PHP work on Windows, plus a manager that keeps the set 
 | [`play-policy`](#play-policy) | Checks permissions, ads, notifications, ratings and data collection against Google Play and AdMob rules. |
 | [`php-mcp-admin`](#php-mcp-admin) | Builds an admin API in PHP and an MCP server on top, so Claude can manage your app's content. |
 | [`natural-output`](#natural-output) | Makes text, screens, images and code comments look like a skilled person made them. Has its own guide for Bengali. |
-| [`browser-obscura`](#browser-obscura) | Reads web pages as plain text or Markdown and takes screenshots, for far fewer tokens than a full browser. |
+| [`browser-obscura`](#browser-obscura) | Reads web pages as clean text, saves a docs site as Markdown, lists a site's pages and takes screenshots, for far fewer tokens than a full browser. |
 | [`skill-manager`](#skill-manager) | Picks skills, finds or writes missing ones, fixes them when they are wrong and checks the whole collection. |
 | [`laptop-health`](#laptop-health) | Keeps a small laptop usable: runs heavy jobs one at a time at low priority, watches heat and memory, and finds leftover temporary files. |
 | [`play-store-listing`](#play-store-listing) | Writes and improves a Google Play listing, plans screenshots, answers reviews and works through a rejection. |
@@ -193,16 +193,17 @@ Give it a sample of your own writing for a closer match. It won't invent facts, 
 
 ### browser-obscura
 
-Reads web pages as plain text or Markdown and takes screenshots, for far fewer tokens than a full browser.
+Reads web pages as clean text, saves a docs site as Markdown, lists a site's pages and takes screenshots, for far fewer tokens than a full browser.
 
 You could say:
 
 ```
 Read the go_router docs and tell me how redirects work.
+Save the Riverpod docs offline and find how caching works.
 Take a screenshot of localhost:8080.
 ```
 
-Needs [Obscura](https://github.com/h4ckf0r0day/obscura) on your PATH. [Read the skill](plugins/efficient-dev/skills/browser-obscura/SKILL.md)
+Crawling needs Python and `pip install trafilatura scrapy`. JavaScript pages and screenshots need [Obscura](https://github.com/h4ckf0r0day/obscura) on your PATH. [Read the skill](plugins/efficient-dev/skills/browser-obscura/SKILL.md)
 
 ### skill-manager
 
