@@ -41,5 +41,7 @@ alternative and tell the user what changed; never ship a policy risk silently.
 - Ship AAB, keep `versionCode` increasing; no deceptive name/icon/metadata.
 - Families/child audience ⇒ certified ad SDK settings only.
 
+Store listing text, reviews and rejections: `play-store-listing`.
+
 When unsure, check the current policy (play.google.com/about/developer-content-policy,
 support.google.com/admob) before implementing.

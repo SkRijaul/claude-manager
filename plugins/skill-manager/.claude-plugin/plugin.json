@@ -1,6 +1,6 @@
 {
   "name": "skill-manager",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "description": "Manager for your skills, plugins and tools: routes tasks to skills, self-heals and upgrades the collection weekly.",
   "author": {
     "name": "Sk Rijaul"

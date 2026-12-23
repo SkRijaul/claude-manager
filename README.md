@@ -30,6 +30,7 @@ for Flutter, Android and PHP work on Windows, plus a manager that keeps the set 
 | [`browser-obscura`](#browser-obscura) | Reads web pages as plain text or Markdown and takes screenshots, for far fewer tokens than a full browser. |
 | [`skill-manager`](#skill-manager) | Picks skills, finds or writes missing ones, fixes them when they are wrong and checks the whole collection. |
 | [`laptop-health`](#laptop-health) | Keeps a small laptop usable: runs heavy jobs one at a time at low priority, watches heat and memory, and finds leftover temporary files. |
+| [`play-store-listing`](#play-store-listing) | Writes and improves a Google Play listing, plans screenshots, answers reviews and works through a rejection. |
 
 ## Install
 
@@ -232,6 +233,19 @@ Run this batch overnight without overheating the laptop.
 ```
 
 Windows only. It deletes nothing until you say yes. [Read the skill](plugins/efficient-dev/skills/laptop-health/SKILL.md)
+
+### play-store-listing
+
+Writes and improves a Google Play listing, plans screenshots, answers reviews and works through a rejection.
+
+You could say:
+
+```
+Write the Play Store listing for this app in Bengali and English.
+Google Play rejected my update. Here is the message: ...
+```
+
+Android only. It never invents user numbers, awards or reviews. [Read the skill](plugins/efficient-dev/skills/play-store-listing/SKILL.md)
 
 ## Community skills
 

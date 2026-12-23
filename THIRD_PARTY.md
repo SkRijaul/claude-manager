@@ -6,6 +6,8 @@
 | `natural-output` | [hardikpandya/stop-slop](https://github.com/hardikpandya/stop-slop), Copyright (c) 2025 Hardik Pandya | MIT |
 | `natural-output` | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill), Copyright (c) 2026 Leonxlnx | MIT |
 | `natural-output` | [Nutlope/hallmark](https://github.com/Nutlope/hallmark), Copyright (c) 2026 Hallmark contributors | MIT |
+| `flutter-dart`, folder `references/flutter-team` | [flutter/agent-plugins](https://github.com/flutter/agent-plugins), Copyright 2026 The Flutter Authors, unchanged | BSD-3-Clause, text in that folder |
+| `play-store-listing` | [appeeky/aso-skills](https://github.com/appeeky/aso-skills), ideas rewritten | MIT |
 | `php-mcp-admin` | `mcp-builder` in [anthropics/skills](https://github.com/anthropics/skills), ideas rewritten | [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0) |
 
 The MIT-licensed projects above are used under these terms:
