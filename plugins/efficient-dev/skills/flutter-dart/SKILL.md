@@ -31,6 +31,7 @@ failures/errors always kept. Full raw output: `rtk recall <id>` (printed under t
 - Platform-specific code: conditional imports (`if (dart.library.io)`), guard with `kIsWeb`.
 - Strings shown to user belong in the project's strings file, not inline.
 
+- Android back: use `PredictiveBackPageTransitionsBuilder` for Android in `pageTransitionsTheme` and set `android:enableOnBackInvokedCallback="true"`. Other transitions (e.g. FadeForwards) let Android 16+ close the whole app on a system back. Test back on a real phone.
 ## Day/night and portrait/landscape (user's standing rule, every app, never ask)
 - Every screen, dialog and home widget works in light and dark mode, and in portrait and landscape. Never lock the orientation to avoid the work.
 - Landscape: side rail instead of bottom bar, two columns or a width limit instead of stretched cards, everything scrolls (phones are only about 360-411 dp high), cut-out and gesture bar kept clear with `SafeArea`.
