@@ -17,6 +17,7 @@ Starter catalog. The manager keeps it current. Last reviewed: never.
 | `skill-manager` | Picks skills, finds or writes missing ones, fixes them when they are wrong and checks the whole collection. |
 | `laptop-health` | Keeps a small laptop usable: runs heavy jobs one at a time at low priority, watches heat and memory, and finds leftover temporary files. |
 | `play-store-listing` | Writes and improves a Google Play listing, plans screenshots, answers reviews and works through a rejection. |
+| `firebase-flutter` | Google sign-in with Firebase Auth and push notifications (FCM) in a Flutter app with a PHP backend - setup, token checks on the server, sending scheduled pushes to chosen groups of users, and local come-back reminders. |
 
 ## Routing
 - Any coding task: `token-saver`. After editing code: `code-review-lite`.

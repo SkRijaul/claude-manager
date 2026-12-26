@@ -31,6 +31,7 @@ for Flutter, Android and PHP work on Windows, plus a manager that keeps the set 
 | [`skill-manager`](#skill-manager) | Picks skills, finds or writes missing ones, fixes them when they are wrong and checks the whole collection. |
 | [`laptop-health`](#laptop-health) | Keeps a small laptop usable: runs heavy jobs one at a time at low priority, watches heat and memory, and finds leftover temporary files. |
 | [`play-store-listing`](#play-store-listing) | Writes and improves a Google Play listing, plans screenshots, answers reviews and works through a rejection. |
+| [`firebase-flutter`](#firebase-flutter) | Google sign-in with Firebase Auth and push notifications (FCM) in a Flutter app with a PHP backend - setup, token checks on the server, sending scheduled pushes to chosen groups of users, and local come-back reminders. |
 
 ## Install
 
@@ -247,6 +248,12 @@ Google Play rejected my update. Here is the message: ...
 ```
 
 Android only. It never invents user numbers, awards or reviews. [Read the skill](plugins/efficient-dev/skills/play-store-listing/SKILL.md)
+
+### firebase-flutter
+
+Google sign-in with Firebase Auth and push notifications (FCM) in a Flutter app with a PHP backend - setup, token checks on the server, sending scheduled pushes to chosen groups of users, and local come-back reminders.
+
+[Read the skill](plugins/efficient-dev/skills/firebase-flutter/SKILL.md)
 
 ## Community skills
 
